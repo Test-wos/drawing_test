@@ -177,7 +177,7 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px;
-      align-items: start;
+      align-items: stretch;
     }
 
     .half-pane {
@@ -221,7 +221,7 @@
     .section-block {
       display: flex;
       flex-direction: column;
-      gap: 3.5px;
+      gap: 3px;
     }
 
     .section-title-row {
@@ -260,10 +260,10 @@
     .card-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 5px;
+      gap: 4px;
     }
 
-    /* 2枚目（全編成）は縦の高さを抑えるため3列基調 */
+    /* 2枚目（全編成）は基本3列にし、4枚の場合は2列×2段（2/2）で均等配置 */
     .sheet.all-sheet .card-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
@@ -274,7 +274,9 @@
     }
 
     .card-grid.two-col,
-    .sheet.all-sheet .card-grid.two-col {
+    .card-grid.four-col,
+    .sheet.all-sheet .card-grid.two-col,
+    .sheet.all-sheet .card-grid.four-col {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
@@ -287,10 +289,10 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 4.5px 6.5px;
+      padding: 4px 6px;
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 2.5px;
       min-width: 0;
     }
 
@@ -337,7 +339,7 @@
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       align-items: center;
-      gap: 4px;
+      gap: 3.5px;
     }
 
     .hero-slot {
@@ -901,10 +903,12 @@
           let gridClass = "card-grid";
           if (cards.length === 1) {
             gridClass = "card-grid single-col";
-          } else if (!onlyRecommended && cards.length === 2) {
+          } else if (cards.length === 2) {
             gridClass = "card-grid two-col";
           } else if (cards.length === 3) {
             gridClass = "card-grid three-col";
+          } else if (cards.length === 4) {
+            gridClass = "card-grid four-col";
           }
 
           const cardItems = cards.map((item) => `
