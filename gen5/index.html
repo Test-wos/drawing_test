@@ -256,33 +256,21 @@
       padding-left: 4px;
     }
 
-    /* 各半面内のカードグリッド */
+    /* 各半面内のカードグリッド：英雄名省略を防ぐため2列基調でカード幅を確保 */
     .card-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 4px;
+      gap: 4.5px;
     }
 
-    /* 2枚目（全編成）は基本3列にし、4枚の場合は2列×2段（2/2）で均等配置 */
-    .sheet.all-sheet .card-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .card-grid.single-col,
-    .sheet.all-sheet .card-grid.single-col {
+    .card-grid.single-col {
       grid-template-columns: 1fr;
     }
 
     .card-grid.two-col,
-    .card-grid.four-col,
-    .sheet.all-sheet .card-grid.two-col,
-    .sheet.all-sheet .card-grid.four-col {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
     .card-grid.three-col,
-    .sheet.all-sheet .card-grid.three-col {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+    .card-grid.four-col {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .comp-card {
@@ -339,7 +327,7 @@
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       align-items: center;
-      gap: 3.5px;
+      gap: 3px;
     }
 
     .hero-slot {
@@ -356,7 +344,7 @@
       flex-direction: column;
       gap: 1.5px;
       border-left: 2px solid #94a3b8;
-      padding-left: 3px;
+      padding-left: 2.5px;
     }
 
     .or-row {
@@ -367,38 +355,37 @@
     }
 
     .or-tag {
-      font-size: 0.54rem;
+      font-size: 0.52rem;
       font-weight: 700;
       color: var(--muted);
       flex-shrink: 0;
-      width: 10px;
+      width: 9px;
       text-align: center;
     }
 
     .hero-chip {
       display: inline-flex;
       align-items: center;
-      gap: 2.5px;
+      gap: 2px;
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 4px;
-      padding: 1px 4px 1px 2px;
+      padding: 1px 3px 1px 2px;
       font-weight: 600;
-      font-size: 0.62rem;
+      font-size: 0.58rem;
+      letter-spacing: -0.02em;
       max-width: 100%;
       min-width: 0;
     }
 
     .hero-chip span:last-child {
-      overflow: hidden;
-      text-overflow: ellipsis;
       white-space: nowrap;
     }
 
-    /* 画像サイズを拡大 */
+    /* 画像サイズを確保しつつ名前が切れないよう調整 */
     .hero-icon {
-      width: 20px;
-      height: 20px;
+      width: 18px;
+      height: 18px;
       object-fit: cover;
       border-radius: 3px;
       border: 1px solid #cbd5e1;
@@ -521,8 +508,8 @@
       }
 
       .hero-icon {
-        width: 19px;
-        height: 19px;
+        width: 17px;
+        height: 17px;
       }
     }
   </style>
