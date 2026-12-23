@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>駐屯・集結 編成まとめ（PDF出力用：1枚目 ◎選抜 / 2枚目 全編成）</title>
+  <title>駐屯・集結 編成まとめ（カード版・PDF横長出力用）</title>
   <style>
     :root {
       --bg: #f8fafc;
@@ -42,7 +42,7 @@
     }
 
     .toolbar {
-      max-width: 1100px;
+      max-width: 1240px;
       margin: 0 auto 16px;
       display: flex;
       flex-wrap: wrap;
@@ -75,7 +75,7 @@
     }
 
     .sheet {
-      max-width: 1100px;
+      max-width: 1240px;
       margin: 0 auto;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -125,27 +125,28 @@
       display: flex;
       flex-wrap: wrap;
       gap: 6px 16px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       font-size: 0.85rem;
       color: var(--text);
     }
 
     .section-block {
-      margin-bottom: 16px;
-      break-inside: avoid;
-      page-break-inside: avoid;
+      margin-bottom: 18px;
     }
 
     .section-title-row {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       background: var(--surface-2);
       border-left: 4px solid var(--accent);
-      padding: 6px 10px;
+      padding: 7px 12px;
       border-radius: 6px;
       margin-bottom: 8px;
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
 
     .section-title-row h2 {
@@ -154,49 +155,93 @@
     }
 
     .section-rule {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 700;
       color: var(--accent);
     }
 
     .warn-text {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--warn);
       font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.84rem;
-    }
-
-    th, td {
-      border: 1px solid var(--border);
-      padding: 6px 8px;
-      text-align: left;
-      vertical-align: middle;
-    }
-
-    th {
-      background: #e2e8f0;
-      font-weight: 700;
-      font-size: 0.8rem;
-      color: #1e293b;
-    }
-
-    tr {
+      margin-bottom: 10px;
+      padding-left: 4px;
       break-inside: avoid;
       page-break-inside: avoid;
     }
 
-    tr.rec-row {
+    /* カードグリッド */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 980px) {
+      .card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .comp-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .comp-card.rec-card {
       background: #fefce8;
+      border-color: #eab308;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .card-badges {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .ratio-pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 6px;
+    }
+
+    .card-section-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+      letter-spacing: 0.02em;
     }
 
     .hero-chain {
-      display: inline-flex;
+      display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 4px;
@@ -205,12 +250,13 @@
     .hero-chip {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 2px 6px 2px 3px;
+      padding: 3px 7px 3px 4px;
       font-weight: 600;
+      font-size: 0.84rem;
     }
 
     .hero-icon {
@@ -233,7 +279,7 @@
       display: inline-block;
       font-size: 0.72rem;
       font-weight: 700;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 999px;
       white-space: nowrap;
     }
@@ -274,6 +320,11 @@
       border: 1px solid #7dd3fc;
     }
 
+    .card-riders {
+      border-top: 1px dashed var(--border);
+      padding-top: 8px;
+    }
+
     .rider-lines {
       display: flex;
       flex-direction: column;
@@ -281,7 +332,11 @@
     }
 
     .rider-line {
-      line-height: 1.35;
+      font-size: 0.82rem;
+      line-height: 1.4;
+      background: rgba(255, 255, 255, 0.75);
+      border-radius: 5px;
+      padding: 2px 6px;
     }
 
     .rider-key {
@@ -291,14 +346,15 @@
 
     @media print {
       @page {
-        size: A4 portrait;
-        margin: 10mm;
+        size: A4 landscape;
+        margin: 8mm 10mm;
       }
 
       body {
         background: #fff;
         padding: 0;
-        font-size: 11px;
+        font-size: 10.5px;
+        line-height: 1.35;
       }
 
       .toolbar {
@@ -313,9 +369,64 @@
         box-shadow: none;
       }
 
+      .sheet-header {
+        padding-bottom: 6px;
+        margin-bottom: 8px;
+      }
+
+      .sheet-header h1 {
+        font-size: 1.15rem;
+      }
+
+      .legend-bar,
+      .rules-bar {
+        margin-bottom: 8px;
+        padding: 5px 10px;
+        font-size: 0.78rem;
+      }
+
+      .section-block {
+        margin-bottom: 10px;
+      }
+
+      .section-title-row {
+        padding: 4px 10px;
+        margin-bottom: 5px;
+      }
+
+      .section-title-row h2 {
+        font-size: 0.92rem;
+      }
+
+      .warn-text {
+        margin-bottom: 6px;
+        font-size: 0.78rem;
+      }
+
+      .card-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .comp-card {
+        padding: 7px 9px;
+        gap: 6px;
+        box-shadow: none;
+      }
+
+      .hero-chip {
+        padding: 2px 5px 2px 3px;
+        font-size: 0.78rem;
+      }
+
       .hero-icon {
-        width: 20px;
-        height: 20px;
+        width: 18px;
+        height: 18px;
+      }
+
+      .rider-line {
+        font-size: 0.76rem;
+        padding: 1px 5px;
       }
     }
   </style>
@@ -323,16 +434,16 @@
 <body>
   <div class="toolbar">
     <div class="toolbar-note">
-      画像パス：<code>./pictures/hoge.jpeg</code>（不足している画像は文字表示のまま自動フォールバック）
+      画像パス：<code>./pictures/hoge.jpeg</code>（不足している画像は文字表示のまま自動フォールバック・PDF出力はA4横長）
     </div>
-    <button class="print-btn" onclick="window.print()">PDFとして印刷 / 保存</button>
+    <button class="print-btn" onclick="window.print()">PDFとして印刷 / 保存（横長）</button>
   </div>
 
   <!-- 1枚目：◎選抜 -->
   <main class="sheet" id="page-1">
     <header class="sheet-header">
       <h1>1枚目：個人的オススメ（◎）選抜編成</h1>
-      <span class="sheet-sub">第4世代ベスト対戦シミュレート基準（◎＝優先採用候補）</span>
+      <span class="sheet-sub">第4世代ベスト対戦シミュレート基準（◎＝優先採用候補・A4横長）</span>
     </header>
 
     <div class="rules-bar">
@@ -348,358 +459,5 @@
   <section class="sheet page-break" id="page-2">
     <header class="sheet-header">
       <h1>2枚目：全編成一覧（駐屯・集結）</h1>
-      <span class="sheet-sub">第4世代ベスト対戦シミュレート目安・比率・乗り英雄</span>
-    </header>
-
-    <div class="legend-bar">
-      <span><span class="badge b-good">有効</span> 表記なし：勝率90%以上</span>
-      <span><span class="badge b-warn">やや弱い</span> 勝率50%〜90%未満のあいだ</span>
-      <span><span class="badge b-weak">弱い</span> 勝率50%未満</span>
-      <span><span class="badge b-vweak">超弱い</span> 特に不利</span>
-      <span><span class="badge b-rec">◎</span> 個人的オススメ</span>
-    </div>
-
-    <div class="rules-bar">
-      <span><strong>乗り英雄：</strong>相手無視</span>
-      <span><strong>比率：</strong>盾枚数より槍弓比率</span>
-      <span><strong>混成：</strong>全体攻撃持ち相手には不向き</span>
-    </div>
-
-    <div id="all-container"></div>
-  </section>
-
-  <script>
-    // ./pictures/ に配置する画像ファイル名マッピング
-    // 例: ./pictures/ヘクトー.png を置くと自動で差し込まれます
-    const HERO_IMAGES = {
-      "ヘクトー": "./pictures/IMG_2612.jpeg",
-      "ノラ": "./pictures/IMG_2619.jpeg",
-      "ジンマン": "./pictures/IMG_2630.jpeg",
-      "アロンゾ": "./pictures/IMG_2622.jpeg",
-      "グレッグ": "./pictures/IMG_2615.jpeg",
-      "アクモス": "./pictures/IMG_2614.jpeg",
-      "リオン": "./pictures/IMG_2616.jpeg",
-      "フレンダー": "./pictures/IMG_2629.jpeg",
-      "ジャスミン": "./pictures/IMG_2623.jpeg",
-      "ローガン": "./pictures/IMG_2617.jpeg",
-      "グエン": "./pictures/IMG_2613.jpeg",
-      "ジェロニモ": "./pictures/IMG_2621.jpeg",
-      "レイナ": "./pictures/IMG_2620.jpeg",
-      "ミア": "./pictures/IMG_2618.jpeg",
-      "フレ": "./pictures/IMG_2629.jpeg",
-      "パト": "./pictures/IMG_2628.jpeg",
-      "ジェシー": "./pictures/IMG_2624.jpeg"
-    };
-
-    const DATA = [
-      {
-        category: "盾槍駐屯",
-        rule: "ノラを使うこと",
-        warning: "",
-        items: [
-          {
-            rec: true,
-            status: "good",
-            statusLabel: "有効",
-            heroes: ["ヘクトー", "ノラ", ["ジンマン", "アロンゾ", "グレッグ"]],
-            ratio: "640付近",
-            riders: [
-              { label: "ジンマン or アロンゾ", val: "ミアフレフレパト" },
-              { label: "グレッグ", val: "ミアフレフレジェシー" }
-            ]
-          },
-          {
-            rec: false,
-            status: "good",
-            statusLabel: "有効",
-            heroes: ["アクモス", "ノラ", ["ジンマン", "アロンゾ", "グレッグ"]],
-            ratio: "640付近",
-            riders: [
-              { label: "ジンマン or アロンゾ", val: "ミアフレフレパト" },
-              { label: "グレッグ", val: "ミアフレフレジェシー" }
-            ]
-          }
-        ]
-      },
-      {
-        category: "盾弓駐屯",
-        rule: "リオンを使うこと（乗りはミア＋耐久×3基準）",
-        warning: "リオンs3とターン数を考慮し、乗りはミアパトボーガンリンセツ等のミア＋耐久×3が基本",
-        items: [
-          {
-            rec: true,
-            status: "good",
-            statusLabel: "有効",
-            heroes: ["ヘクトー", ["フレンダー", "ジャスミン"], "リオン"],
-            ratio: "45:10:45付近",
-            riders: [
-              { label: "フレンダー", val: "ミアパトフレノラ" },
-              { label: "ジャスミン", val: "ミアフレフレパト" }
-            ]
-          },
-          {
-            rec: false,
-            status: "good",
-            statusLabel: "有効",
-            heroes: ["アクモス", ["フレンダー", "ジャスミン"], "リオン"],
-            ratio: "45:10:45付近",
-            riders: [
-              { label: "フレンダー", val: "ミアノラノラパト" },
-              { label: "ジャスミン", val: "ミアノラフレパト" }
-            ]
-          },
-          {
-            rec: false,
-            status: "best",
-            statusLabel: "第4世代ベスト駐屯",
-            heroes: ["ローガン", "フレンダー", "リオン"],
-            ratio: "第4世代ベスト基準",
-            riders: [
-              { label: "乗り", val: "ミアノラノラフレ" }
-            ]
-          }
-        ]
-      },
-      {
-        category: "混成駐屯",
-        rule: "ノラ・リオン軸が有効",
-        warning: "相手が全体攻撃を使うなら向かない",
-        items: [
-          {
-            rec: true,
-            status: "good",
-            statusLabel: "有効",
-            heroes: ["ヘクトー", "ノラ", "リオン"],
-            ratio: "523付近",
-            riders: [
-              { label: "乗り", val: "ミアフレフレパト" }
-            ]
-          },
-          {
-            rec: false,
-            status: "weak",
-            statusLabel: "弱い",
-            heroes: ["ヘクトー", "ノラ", "グエン"],
-            ratio: "523付近",
-            riders: [
-              { label: "乗り", val: "ミアパトジェシー" }
-            ]
-          },
-          {
-            rec: true,
-            status: "good",
-            statusLabel: "有効",
-            heroes: ["アクモス", "ノラ", "リオン"],
-            ratio: "523付近",
-            riders: [
-              { label: "乗り", val: "ミアフレフレパト" }
-            ]
-          }
-        ]
-      },
-      {
-        category: "盾槍集結",
-        rule: "レイナ（または妥協でノラ）を使うこと",
-        warning: "",
-        items: [
-          {
-            rec: false,
-            status: "good",
-            statusLabel: "有効",
-            heroes: ["ジェロニモ", "レイナ", ["グレッグ", "アロンゾ"]],
-            ratio: "均等付近（640ならパト）",
-            riders: [
-              { label: "グレッグ", val: "ミアフレフレノラ" },
-              { label: "アロンゾ", val: "ミアパトフレノラ" },
-              { label: "640の場合", val: "ミアフレフレパト" }
-            ]
-          },
-          {
-            rec: false,
-            status: "good",
-            statusLabel: "有効",
-            heroes: ["ジェロニモ", "ノラ", ["グレッグ", "アロンゾ"]],
-            ratio: "550付近",
-            riders: [
-              { label: "乗り", val: "ミアフレフレパト" }
-            ]
-          },
-          {
-            rec: false,
-            status: "weak",
-            statusLabel: "弱い",
-            heroes: ["ヘクトー", "レイナ", ["グレッグ", "アロンゾ"]],
-            ratio: "523付近",
-            riders: [
-              { label: "乗り", val: "ミアフレフレジェシー" }
-            ]
-          },
-          {
-            rec: false,
-            status: "weak",
-            statusLabel: "弱い",
-            heroes: ["ヘクトー", "ノラ", ["グレッグ", "アロンゾ"]],
-            ratio: "640付近",
-            riders: [
-              { label: "乗り", val: "ミアフレフレジェシー" }
-            ]
-          }
-        ]
-      },
-      {
-        category: "盾弓集結",
-        rule: "グエンを使うこと",
-        warning: "",
-        items: [
-          {
-            rec: true,
-            status: "good",
-            statusLabel: "有効",
-            heroes: ["ジェロニモ", "ミア", "グエン"],
-            ratio: "45:10:45付近",
-            riders: [
-              { label: "乗り", val: "ノラノラパトフレ" }
-            ]
-          },
-          {
-            rec: false,
-            status: "warn",
-            statusLabel: "やや弱い",
-            heroes: ["ヘクトー", "ミア", "グエン"],
-            ratio: "514付近",
-            riders: [
-              { label: "乗り", val: "フレフレパトジェシー" }
-            ]
-          }
-        ]
-      },
-      {
-        category: "混成集結",
-        rule: "ジェロニモ＋グエン軸が主力",
-        warning: "相手が全体攻撃を使うなら向かない",
-        items: [
-          {
-            rec: false,
-            status: "good",
-            statusLabel: "有効",
-            heroes: ["ジェロニモ", "ノラ", "グエン"],
-            ratio: "50:15:35付近",
-            riders: [
-              { label: "乗り", val: "ミアフレフレパト" }
-            ]
-          },
-          {
-            rec: true,
-            status: "good",
-            statusLabel: "有効",
-            heroes: ["ジェロニモ", "レイナ", "グエン"],
-            ratio: "514-523付近",
-            riders: [
-              { label: "乗り", val: "ミアパトフレノラ" }
-            ]
-          },
-          {
-            rec: false,
-            status: "vweak",
-            statusLabel: "超弱い",
-            heroes: ["ヘクトー", "ノラ", "グエン"],
-            ratio: "523付近",
-            riders: [
-              { label: "乗り", val: "ミアフレパトジェシー" }
-            ]
-          },
-          {
-            rec: false,
-            status: "weak",
-            statusLabel: "弱い",
-            heroes: ["ヘクトー", "レイナ", "グエン"],
-            ratio: "523付近",
-            riders: [
-              { label: "乗り", val: "ミアフレパトジェシー" }
-            ]
-          }
-        ]
-      }
-    ];
-
-    function heroChipHtml(name) {
-      const src = HERO_IMAGES[name];
-      if (src) {
-        return `<span class="hero-chip"><img class="hero-icon" src="${src}" alt="${name}" onerror="this.style.display='none'" /><span>${name}</span></span>`;
-      }
-      return `<span class="hero-chip"><span>${name}</span></span>`;
-    }
-
-    function renderHeroesChain(heroes) {
-      return `<div class="hero-chain">${heroes.map((slot) => {
-        if (Array.isArray(slot)) {
-          return `<span class="sep">(</span>${slot.map(heroChipHtml).join('<span class="sep"> or </span>')}<span class="sep">)</span>`;
-        }
-        return heroChipHtml(slot);
-      }).join('<span class="sep">・</span>')}</div>`;
-    }
-
-    function statusBadgeHtml(item) {
-      const map = {
-        good: "b-good",
-        warn: "b-warn",
-        weak: "b-weak",
-        vweak: "b-vweak",
-        best: "b-best"
-      };
-      const cls = map[item.status] || "b-good";
-      const recBadge = item.rec ? `<span class="badge b-rec">◎ オススメ</span> ` : "";
-      return `${recBadge}<span class="badge ${cls}">${item.statusLabel}</span>`;
-    }
-
-    function renderRiders(riders) {
-      return `<div class="rider-lines">${riders.map((r) =>
-        `<div class="rider-line"><span class="rider-key">${r.label}：</span>${r.val}</div>`
-      ).join("")}</div>`;
-    }
-
-    function renderSections(containerId, onlyRecommended) {
-      const container = document.getElementById(containerId);
-      const html = DATA.map((sec) => {
-        const rows = onlyRecommended ? sec.items.filter((i) => i.rec) : sec.items;
-        if (rows.length === 0) return "";
-
-        const bodyRows = rows.map((item) => `
-          <tr class="${item.rec ? "rec-row" : ""}">
-            <td>${renderHeroesChain(item.heroes)}</td>
-            <td>${statusBadgeHtml(item)}</td>
-            <td><strong>${item.ratio}</strong></td>
-            <td>${renderRiders(item.riders)}</td>
-          </tr>
-        `).join("");
-
-        return `
-          <section class="section-block">
-            <div class="section-title-row">
-              <h2>${sec.category}</h2>
-              <span class="section-rule">${sec.rule}</span>
-            </div>
-            ${sec.warning ? `<div class="warn-text">※ ${sec.warning}</div>` : ""}
-            <table>
-              <thead>
-                <tr>
-                  <th style="width:36%;">編成英雄</th>
-                  <th style="width:17%;">目安</th>
-                  <th style="width:16%;">比率</th>
-                  <th style="width:31%;">乗り英雄</th>
-                </tr>
-              </thead>
-              <tbody>${bodyRows}</tbody>
-            </table>
-          </section>
-        `;
-      }).join("");
-
-      container.innerHTML = html;
-    }
-
-    renderSections("rec-container", true);
-    renderSections("all-container", false);
-  </script>
-</body>
-</html>
+      <span class="sheet-sub">第4世代ベスト対戦シミュレート目安・比率・乗り英雄（A4横長）</span>
+    </header
