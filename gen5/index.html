@@ -41,7 +41,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.26;
+      line-height: 1.22;
       font-size: 10px;
       min-height: 100vh;
     }
@@ -83,11 +83,11 @@
 
     /* 端末サイズに依存せずA4横長紙面をプレビュー表示するためのラッパー */
     .preview-stage {
-      padding: 18px 0 36px;
+      padding: 16px 0 32px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 24px;
+      gap: 22px;
     }
 
     .sheet-scaler {
@@ -105,7 +105,7 @@
       background: var(--surface);
       border: 1px solid #94a3b8;
       box-shadow: 0 10px 25px rgba(15, 23, 42, 0.16);
-      padding: 15px 19px;
+      padding: 12px 16px;
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -113,8 +113,8 @@
 
     .sheet-header {
       border-bottom: 2px solid var(--accent);
-      padding-bottom: 5px;
-      margin-bottom: 7px;
+      padding-bottom: 4px;
+      margin-bottom: 5px;
       display: flex;
       justify-content: space-between;
       align-items: baseline;
@@ -123,12 +123,12 @@
     }
 
     .sheet-header h1 {
-      font-size: 1.02rem;
+      font-size: 1rem;
       font-weight: 800;
     }
 
     .sheet-sub {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       color: var(--muted);
     }
 
@@ -137,27 +137,27 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 6px 12px;
-      margin-bottom: 8px;
+      gap: 4px 12px;
+      margin-bottom: 6px;
       flex-shrink: 0;
     }
 
     .legend-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px 10px;
+      gap: 4px 9px;
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 5px;
-      padding: 3px 8px;
-      font-size: 0.66rem;
+      padding: 2.5px 8px;
+      font-size: 0.64rem;
     }
 
     .rules-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px 12px;
-      font-size: 0.7rem;
+      gap: 4px 11px;
+      font-size: 0.68rem;
       color: var(--text);
     }
 
@@ -166,7 +166,7 @@
       flex: 1;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
+      gap: 12px;
       min-height: 0;
     }
 
@@ -174,11 +174,10 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       background: #f8fafc;
-      padding: 8px 10px;
+      padding: 6px 8px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 7px;
+      gap: 5px;
       min-height: 0;
     }
 
@@ -186,9 +185,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 3px 10px;
+      padding: 2.5px 9px;
       border-radius: 5px;
-      font-size: 0.75rem;
+      font-size: 0.73rem;
       font-weight: 800;
       flex-shrink: 0;
     }
@@ -210,14 +209,14 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 7px;
+      gap: 5px;
       min-height: 0;
     }
 
     .section-block {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
       min-height: 0;
     }
 
@@ -228,18 +227,18 @@
       gap: 8px;
       background: var(--surface-2);
       border-left: 3px solid var(--accent);
-      padding: 2.5px 8px;
+      padding: 2px 7px;
       border-radius: 3px;
       flex-shrink: 0;
     }
 
     .section-title-row h2 {
-      font-size: 0.73rem;
+      font-size: 0.7rem;
       font-weight: 700;
     }
 
     .section-rule {
-      font-size: 0.64rem;
+      font-size: 0.62rem;
       font-weight: 700;
       color: var(--accent);
       white-space: nowrap;
@@ -248,7 +247,7 @@
     }
 
     .warn-text {
-      font-size: 0.62rem;
+      font-size: 0.6rem;
       color: var(--warn);
       font-weight: 600;
       padding-left: 4px;
@@ -259,7 +258,8 @@
     .card-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 6px;
+      gap: 4.5px;
+      min-height: 0;
     }
 
     .card-grid.single-col {
@@ -274,11 +274,11 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 5.5px 7.5px;
+      padding: 4px 6.5px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 4px;
+      gap: 3px;
       min-width: 0;
     }
 
@@ -298,7 +298,7 @@
     .card-badges {
       display: inline-flex;
       align-items: center;
-      gap: 3.5px;
+      gap: 3px;
       flex-wrap: wrap;
     }
 
@@ -306,18 +306,18 @@
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
-      font-size: 0.6rem;
+      font-size: 0.58rem;
       font-weight: 700;
-      padding: 1px 5px;
+      padding: 0.5px 5px;
       border-radius: 4px;
       white-space: nowrap;
     }
 
     .card-section-label {
-      font-size: 0.56rem;
+      font-size: 0.54rem;
       font-weight: 700;
       color: var(--muted);
-      margin-bottom: 2px;
+      margin-bottom: 1px;
     }
 
     /* 編成英雄：領域を1/3ずつ均等分割し、()内orは縦に並べる */
@@ -325,7 +325,7 @@
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       align-items: center;
-      gap: 5px;
+      gap: 4px;
     }
 
     .hero-slot {
@@ -340,9 +340,9 @@
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 1.5px;
       border-left: 2px solid #94a3b8;
-      padding-left: 3.5px;
+      padding-left: 3px;
     }
 
     .or-row {
@@ -353,24 +353,24 @@
     }
 
     .or-tag {
-      font-size: 0.56rem;
+      font-size: 0.54rem;
       font-weight: 700;
       color: var(--muted);
       flex-shrink: 0;
-      width: 11px;
+      width: 10px;
       text-align: center;
     }
 
     .hero-chip {
       display: inline-flex;
       align-items: center;
-      gap: 3px;
+      gap: 2.5px;
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 4px;
-      padding: 1.5px 4px 1.5px 2px;
+      padding: 1px 4px 1px 2px;
       font-weight: 600;
-      font-size: 0.64rem;
+      font-size: 0.62rem;
       max-width: 100%;
       min-width: 0;
     }
@@ -381,10 +381,10 @@
       white-space: nowrap;
     }
 
-    /* 画像サイズを拡大 */
+    /* 画像サイズを拡大しつつ高さを抑制 */
     .hero-icon {
-      width: 22px;
-      height: 22px;
+      width: 19px;
+      height: 19px;
       object-fit: cover;
       border-radius: 3px;
       border: 1px solid #cbd5e1;
@@ -394,9 +394,9 @@
 
     .badge {
       display: inline-block;
-      font-size: 0.58rem;
+      font-size: 0.56rem;
       font-weight: 700;
-      padding: 1px 5px;
+      padding: 0.5px 5px;
       border-radius: 999px;
       white-space: nowrap;
     }
@@ -439,21 +439,21 @@
 
     .card-riders {
       border-top: 1px dashed var(--border);
-      padding-top: 3px;
+      padding-top: 2px;
     }
 
     .rider-lines {
       display: flex;
       flex-direction: column;
-      gap: 1.5px;
+      gap: 1px;
     }
 
     .rider-line {
-      font-size: 0.6rem;
-      line-height: 1.18;
+      font-size: 0.58rem;
+      line-height: 1.14;
       background: rgba(248, 250, 252, 0.9);
       border-radius: 3px;
-      padding: 1px 4px;
+      padding: 0.5px 4px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -503,29 +503,29 @@
         transform: none !important;
         border: none;
         box-shadow: none;
-        padding: 9mm 11mm;
+        padding: 7mm 9mm;
       }
 
       .split-columns {
-        gap: 5mm;
+        gap: 4mm;
       }
 
       .half-pane {
-        padding: 3mm 4mm;
-        gap: 2.5mm;
+        padding: 2.5mm 3.5mm;
+        gap: 2mm;
       }
 
       .pane-sections {
-        gap: 2.5mm;
+        gap: 2mm;
       }
 
       .card-grid {
-        gap: 2.5mm;
+        gap: 2mm;
       }
 
       .hero-icon {
-        width: 20px;
-        height: 20px;
+        width: 18px;
+        height: 18px;
       }
     }
   </style>
