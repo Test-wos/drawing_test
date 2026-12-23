@@ -41,7 +41,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.22;
+      line-height: 1.24;
       font-size: 10px;
       min-height: 100vh;
     }
@@ -83,11 +83,11 @@
 
     /* 端末サイズに依存せずA4横長紙面をプレビュー表示するためのラッパー */
     .preview-stage {
-      padding: 16px 0 32px;
+      padding: 18px 0 36px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 22px;
+      gap: 24px;
     }
 
     .sheet-scaler {
@@ -105,16 +105,27 @@
       background: var(--surface);
       border: 1px solid #94a3b8;
       box-shadow: 0 10px 25px rgba(15, 23, 42, 0.16);
-      padding: 12px 16px;
+      padding: 14px 18px;
       display: flex;
       flex-direction: column;
       overflow: hidden;
     }
 
+    /* 紙面内の実コンテンツ領域（高さオーバー時に自動縮小して必ず紙面に収める） */
+    .sheet-inner {
+      --fit-scale: 1;
+      width: 100%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      transform: scale(var(--fit-scale));
+      transform-origin: top left;
+    }
+
     .sheet-header {
       border-bottom: 2px solid var(--accent);
       padding-bottom: 4px;
-      margin-bottom: 5px;
+      margin-bottom: 6px;
       display: flex;
       justify-content: space-between;
       align-items: baseline;
@@ -138,7 +149,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 4px 12px;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
       flex-shrink: 0;
     }
 
@@ -163,22 +174,20 @@
 
     /* 左右半分分割（左：集結 / 右：駐屯） */
     .split-columns {
-      flex: 1;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      min-height: 0;
+      gap: 14px;
+      align-items: start;
     }
 
     .half-pane {
       border: 1px solid var(--border);
       border-radius: 8px;
       background: #f8fafc;
-      padding: 6px 8px;
+      padding: 7px 9px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
-      min-height: 0;
+      gap: 6px;
     }
 
     .pane-banner {
@@ -189,7 +198,6 @@
       border-radius: 5px;
       font-size: 0.73rem;
       font-weight: 800;
-      flex-shrink: 0;
     }
 
     .pane-banner.rally {
@@ -205,19 +213,15 @@
     }
 
     .pane-sections {
-      flex: 1;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 5px;
-      min-height: 0;
+      gap: 6px;
     }
 
     .section-block {
       display: flex;
       flex-direction: column;
-      gap: 3px;
-      min-height: 0;
+      gap: 3.5px;
     }
 
     .section-title-row {
@@ -229,7 +233,6 @@
       border-left: 3px solid var(--accent);
       padding: 2px 7px;
       border-radius: 3px;
-      flex-shrink: 0;
     }
 
     .section-title-row h2 {
@@ -251,22 +254,32 @@
       color: var(--warn);
       font-weight: 600;
       padding-left: 4px;
-      flex-shrink: 0;
     }
 
     /* 各半面内のカードグリッド */
     .card-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 4.5px;
-      min-height: 0;
+      gap: 5px;
     }
 
-    .card-grid.single-col {
+    /* 2枚目（全編成）は縦の高さを抑えるため3列基調 */
+    .sheet.all-sheet .card-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .card-grid.single-col,
+    .sheet.all-sheet .card-grid.single-col {
       grid-template-columns: 1fr;
     }
 
-    .card-grid.three-col {
+    .card-grid.two-col,
+    .sheet.all-sheet .card-grid.two-col {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .card-grid.three-col,
+    .sheet.all-sheet .card-grid.three-col {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
@@ -274,10 +287,9 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 4px 6.5px;
+      padding: 4.5px 6.5px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
       gap: 3px;
       min-width: 0;
     }
@@ -381,10 +393,10 @@
       white-space: nowrap;
     }
 
-    /* 画像サイズを拡大しつつ高さを抑制 */
+    /* 画像サイズを拡大 */
     .hero-icon {
-      width: 19px;
-      height: 19px;
+      width: 20px;
+      height: 20px;
       object-fit: cover;
       border-radius: 3px;
       border: 1px solid #cbd5e1;
@@ -450,7 +462,7 @@
 
     .rider-line {
       font-size: 0.58rem;
-      line-height: 1.14;
+      line-height: 1.15;
       background: rgba(248, 250, 252, 0.9);
       border-radius: 3px;
       padding: 0.5px 4px;
@@ -503,29 +515,12 @@
         transform: none !important;
         border: none;
         box-shadow: none;
-        padding: 7mm 9mm;
-      }
-
-      .split-columns {
-        gap: 4mm;
-      }
-
-      .half-pane {
-        padding: 2.5mm 3.5mm;
-        gap: 2mm;
-      }
-
-      .pane-sections {
-        gap: 2mm;
-      }
-
-      .card-grid {
-        gap: 2mm;
+        padding: 8mm 10mm;
       }
 
       .hero-icon {
-        width: 18px;
-        height: 18px;
+        width: 19px;
+        height: 19px;
       }
     }
   </style>
@@ -541,48 +536,52 @@
   <div class="preview-stage">
     <!-- 1枚目：◎選抜 -->
     <div class="sheet-scaler">
-      <main class="sheet" id="page-1">
-        <header class="sheet-header">
-          <h1>1枚目：個人的オススメ（◎）選抜編成</h1>
-          <span class="sheet-sub">第4世代ベスト対戦シミュレート基準（左：集結 / 右：駐屯・A4横長）</span>
-        </header>
+      <main class="sheet rec-sheet" id="page-1">
+        <div class="sheet-inner" id="page-1-inner">
+          <header class="sheet-header">
+            <h1>1枚目：個人的オススメ（◎）選抜編成</h1>
+            <span class="sheet-sub">第4世代ベスト対戦シミュレート基準（左：集結 / 右：駐屯・A4横長）</span>
+          </header>
 
-        <div class="top-meta-row">
-          <div class="rules-bar">
-            <span><strong>共通ルール：</strong>乗り英雄は相手無視</span>
-            <span>盾の枚数より槍弓の比率を重視</span>
-            <span>盾弓駐屯の乗りはミア＋耐久×3（リオンs3・ターン数考慮）</span>
+          <div class="top-meta-row">
+            <div class="rules-bar">
+              <span><strong>共通ルール：</strong>乗り英雄は相手無視</span>
+              <span>盾の枚数より槍弓の比率を重視</span>
+              <span>盾弓駐屯の乗りはミア＋耐久×3（リオンs3・ターン数考慮）</span>
+            </div>
           </div>
-        </div>
 
-        <div class="split-columns" id="rec-container"></div>
+          <div class="split-columns" id="rec-container"></div>
+        </div>
       </main>
     </div>
 
     <!-- 2枚目：全編成 -->
     <div class="sheet-scaler">
-      <section class="sheet" id="page-2">
-        <header class="sheet-header">
-          <h1>2枚目：全編成一覧（左：集結 / 右：駐屯）</h1>
-          <span class="sheet-sub">第4世代ベスト対戦シミュレート目安・比率・乗り英雄（A4横長）</span>
-        </header>
+      <section class="sheet all-sheet" id="page-2">
+        <div class="sheet-inner" id="page-2-inner">
+          <header class="sheet-header">
+            <h1>2枚目：全編成一覧（左：集結 / 右：駐屯）</h1>
+            <span class="sheet-sub">第4世代ベスト対戦シミュレート目安・比率・乗り英雄（A4横長）</span>
+          </header>
 
-        <div class="top-meta-row">
-          <div class="legend-bar">
-            <span><span class="badge b-good">有効</span> 表記なし：勝率90%以上</span>
-            <span><span class="badge b-warn">やや弱い</span> 勝率50%〜90%未満のあいだ</span>
-            <span><span class="badge b-weak">弱い</span> 勝率50%未満</span>
-            <span><span class="badge b-vweak">超弱い</span> 特に不利</span>
-            <span><span class="badge b-rec">◎</span> 個人的オススメ</span>
+          <div class="top-meta-row">
+            <div class="legend-bar">
+              <span><span class="badge b-good">有効</span> 表記なし：勝率90%以上</span>
+              <span><span class="badge b-warn">やや弱い</span> 勝率50%〜90%未満のあいだ</span>
+              <span><span class="badge b-weak">弱い</span> 勝率50%未満</span>
+              <span><span class="badge b-vweak">超弱い</span> 特に不利</span>
+              <span><span class="badge b-rec">◎</span> 個人的オススメ</span>
+            </div>
+            <div class="rules-bar">
+              <span><strong>乗り英雄：</strong>相手無視</span>
+              <span><strong>比率：</strong>盾枚数より槍弓比率</span>
+              <span><strong>混成：</strong>全体攻撃持ち相手には不向き</span>
+            </div>
           </div>
-          <div class="rules-bar">
-            <span><strong>乗り英雄：</strong>相手無視</span>
-            <span><strong>比率：</strong>盾枚数より槍弓比率</span>
-            <span><strong>混成：</strong>全体攻撃持ち相手には不向き</span>
-          </div>
+
+          <div class="split-columns" id="all-container"></div>
         </div>
-
-        <div class="split-columns" id="all-container"></div>
       </section>
     </div>
   </div>
@@ -912,6 +911,8 @@
           let gridClass = "card-grid";
           if (cards.length === 1) {
             gridClass = "card-grid single-col";
+          } else if (!onlyRecommended && cards.length === 2) {
+            gridClass = "card-grid two-col";
           } else if (cards.length === 3) {
             gridClass = "card-grid three-col";
           }
@@ -956,6 +957,26 @@
       `;
     }
 
+    function fitSheetContents() {
+      document.querySelectorAll(".sheet").forEach((sheet) => {
+        const inner = sheet.querySelector(".sheet-inner");
+        if (!inner) return;
+        inner.style.setProperty("--fit-scale", "1");
+        inner.style.width = "100%";
+
+        const styles = getComputedStyle(sheet);
+        const padY = parseFloat(styles.paddingTop) + parseFloat(styles.paddingBottom);
+        const availH = sheet.clientHeight - padY;
+        const naturalH = inner.scrollHeight;
+
+        if (naturalH > availH && availH > 0) {
+          const fit = availH / naturalH;
+          inner.style.setProperty("--fit-scale", fit.toFixed(4));
+          inner.style.width = `${(100 / fit).toFixed(2)}%`;
+        }
+      });
+    }
+
     function renderSheet(containerId, onlyRecommended) {
       const container = document.getElementById(containerId);
       const leftRally = buildHalfPaneHtml("rally", "集結", "rally", onlyRecommended);
@@ -973,7 +994,12 @@
     renderSheet("rec-container", true);
     renderSheet("all-container", false);
     updatePaperScale();
-    window.addEventListener("resize", updatePaperScale);
+    requestAnimationFrame(fitSheetContents);
+    window.addEventListener("load", fitSheetContents);
+    window.addEventListener("resize", () => {
+      updatePaperScale();
+      fitSheetContents();
+    });
   </script>
 </body>
 </html>
