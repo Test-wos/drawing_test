@@ -460,4 +460,353 @@
     <header class="sheet-header">
       <h1>2枚目：全編成一覧（駐屯・集結）</h1>
       <span class="sheet-sub">第4世代ベスト対戦シミュレート目安・比率・乗り英雄（A4横長）</span>
-    </header
+    </header>
+
+    <div class="legend-bar">
+      <span><span class="badge b-good">有効</span> 表記なし：勝率90%以上</span>
+      <span><span class="badge b-warn">やや弱い</span> 勝率50%〜90%未満のあいだ</span>
+      <span><span class="badge b-weak">弱い</span> 勝率50%未満</span>
+      <span><span class="badge b-vweak">超弱い</span> 特に不利</span>
+      <span><span class="badge b-rec">◎</span> 個人的オススメ</span>
+    </div>
+
+    <div class="rules-bar">
+      <span><strong>乗り英雄：</strong>相手無視</span>
+      <span><strong>比率：</strong>盾枚数より槍弓比率</span>
+      <span><strong>混成：</strong>全体攻撃持ち相手には不向き</span>
+    </div>
+
+    <div id="all-container"></div>
+  </section>
+
+  <script>
+    const HERO_IMAGES = {
+      "ヘクトー": "./pictures/IMG_2612.jpeg",
+      "ノラ": "./pictures/IMG_2619.jpeg",
+      "ジンマン": "./pictures/IMG_2630.jpeg",
+      "アロンゾ": "./pictures/IMG_2622.jpeg",
+      "グレッグ": "./pictures/IMG_2615.jpeg",
+      "アクモス": "./pictures/IMG_2614.jpeg",
+      "リオン": "./pictures/IMG_2616.jpeg",
+      "フレンダー": "./pictures/IMG_2629.jpeg",
+      "ジャスミン": "./pictures/IMG_2623.jpeg",
+      "ローガン": "./pictures/IMG_2617.jpeg",
+      "グエン": "./pictures/IMG_2613.jpeg",
+      "ジェロニモ": "./pictures/IMG_2621.jpeg",
+      "レイナ": "./pictures/IMG_2620.jpeg",
+      "ミア": "./pictures/IMG_2618.jpeg",
+      "フレ": "./pictures/IMG_2629.jpeg",
+      "パト": "./pictures/IMG_2628.jpeg",
+      "ジェシー": "./pictures/IMG_2624.jpeg"
+    };
+
+    const DATA = [
+      {
+        category: "盾槍駐屯",
+        rule: "ノラを使うこと",
+        warning: "",
+        items: [
+          {
+            rec: true,
+            status: "good",
+            statusLabel: "有効",
+            heroes: ["ヘクトー", "ノラ", ["ジンマン", "アロンゾ", "グレッグ"]],
+            ratio: "640付近",
+            riders: [
+              { label: "ジンマン or アロンゾ", val: "ミアフレフレパト" },
+              { label: "グレッグ", val: "ミアフレフレジェシー" }
+            ]
+          },
+          {
+            rec: false,
+            status: "good",
+            statusLabel: "有効",
+            heroes: ["アクモス", "ノラ", ["ジンマン", "アロンゾ", "グレッグ"]],
+            ratio: "640付近",
+            riders: [
+              { label: "ジンマン or アロンゾ", val: "ミアフレフレパト" },
+              { label: "グレッグ", val: "ミアフレフレジェシー" }
+            ]
+          }
+        ]
+      },
+      {
+        category: "盾弓駐屯",
+        rule: "リオンを使うこと（乗りはミア＋耐久×3基準）",
+        warning: "リオンs3とターン数を考慮し、乗りはミアパトボーガンリンセツ等のミア＋耐久×3が基本",
+        items: [
+          {
+            rec: true,
+            status: "good",
+            statusLabel: "有効",
+            heroes: ["ヘクトー", ["フレンダー", "ジャスミン"], "リオン"],
+            ratio: "45:10:45付近",
+            riders: [
+              { label: "フレンダー", val: "ミアパトフレノラ" },
+              { label: "ジャスミン", val: "ミアフレフレパト" }
+            ]
+          },
+          {
+            rec: false,
+            status: "good",
+            statusLabel: "有効",
+            heroes: ["アクモス", ["フレンダー", "ジャスミン"], "リオン"],
+            ratio: "45:10:45付近",
+            riders: [
+              { label: "フレンダー", val: "ミアノラノラパト" },
+              { label: "ジャスミン", val: "ミアノラフレパト" }
+            ]
+          },
+          {
+            rec: false,
+            status: "best",
+            statusLabel: "第4世代ベスト駐屯",
+            heroes: ["ローガン", "フレンダー", "リオン"],
+            ratio: "第4世代ベスト基準",
+            riders: [
+              { label: "乗り", val: "ミアノラノラフレ" }
+            ]
+          }
+        ]
+      },
+      {
+        category: "混成駐屯",
+        rule: "ノラ・リオン軸が有効",
+        warning: "相手が全体攻撃を使うなら向かない",
+        items: [
+          {
+            rec: true,
+            status: "good",
+            statusLabel: "有効",
+            heroes: ["ヘクトー", "ノラ", "リオン"],
+            ratio: "523付近",
+            riders: [
+              { label: "乗り", val: "ミアフレフレパト" }
+            ]
+          },
+          {
+            rec: false,
+            status: "weak",
+            statusLabel: "弱い",
+            heroes: ["ヘクトー", "ノラ", "グエン"],
+            ratio: "523付近",
+            riders: [
+              { label: "乗り", val: "ミアパトジェシー" }
+            ]
+          },
+          {
+            rec: true,
+            status: "good",
+            statusLabel: "有効",
+            heroes: ["アクモス", "ノラ", "リオン"],
+            ratio: "523付近",
+            riders: [
+              { label: "乗り", val: "ミアフレフレパト" }
+            ]
+          }
+        ]
+      },
+      {
+        category: "盾槍集結",
+        rule: "レイナ（または妥協でノラ）を使うこと",
+        warning: "",
+        items: [
+          {
+            rec: false,
+            status: "good",
+            statusLabel: "有効",
+            heroes: ["ジェロニモ", "レイナ", ["グレッグ", "アロンゾ"]],
+            ratio: "均等付近（640ならパト）",
+            riders: [
+              { label: "グレッグ", val: "ミアフレフレノラ" },
+              { label: "アロンゾ", val: "ミアパトフレノラ" },
+              { label: "640の場合", val: "ミアフレフレパト" }
+            ]
+          },
+          {
+            rec: false,
+            status: "good",
+            statusLabel: "有効",
+            heroes: ["ジェロニモ", "ノラ", ["グレッグ", "アロンゾ"]],
+            ratio: "550付近",
+            riders: [
+              { label: "乗り", val: "ミアフレフレパト" }
+            ]
+          },
+          {
+            rec: false,
+            status: "weak",
+            statusLabel: "弱い",
+            heroes: ["ヘクトー", "レイナ", ["グレッグ", "アロンゾ"]],
+            ratio: "523付近",
+            riders: [
+              { label: "乗り", val: "ミアフレフレジェシー" }
+            ]
+          },
+          {
+            rec: false,
+            status: "weak",
+            statusLabel: "弱い",
+            heroes: ["ヘクトー", "ノラ", ["グレッグ", "アロンゾ"]],
+            ratio: "640付近",
+            riders: [
+              { label: "乗り", val: "ミアフレフレジェシー" }
+            ]
+          }
+        ]
+      },
+      {
+        category: "盾弓集結",
+        rule: "グエンを使うこと",
+        warning: "",
+        items: [
+          {
+            rec: true,
+            status: "good",
+            statusLabel: "有効",
+            heroes: ["ジェロニモ", "ミア", "グエン"],
+            ratio: "45:10:45付近",
+            riders: [
+              { label: "乗り", val: "ノラノラパトフレ" }
+            ]
+          },
+          {
+            rec: false,
+            status: "warn",
+            statusLabel: "やや弱い",
+            heroes: ["ヘクトー", "ミア", "グエン"],
+            ratio: "514付近",
+            riders: [
+              { label: "乗り", val: "フレフレパトジェシー" }
+            ]
+          }
+        ]
+      },
+      {
+        category: "混成集結",
+        rule: "ジェロニモ＋グエン軸が主力",
+        warning: "相手が全体攻撃を使うなら向かない",
+        items: [
+          {
+            rec: false,
+            status: "good",
+            statusLabel: "有効",
+            heroes: ["ジェロニモ", "ノラ", "グエン"],
+            ratio: "50:15:35付近",
+            riders: [
+              { label: "乗り", val: "ミアフレフレパト" }
+            ]
+          },
+          {
+            rec: true,
+            status: "good",
+            statusLabel: "有効",
+            heroes: ["ジェロニモ", "レイナ", "グエン"],
+            ratio: "514-523付近",
+            riders: [
+              { label: "乗り", val: "ミアパトフレノラ" }
+            ]
+          },
+          {
+            rec: false,
+            status: "vweak",
+            statusLabel: "超弱い",
+            heroes: ["ヘクトー", "ノラ", "グエン"],
+            ratio: "523付近",
+            riders: [
+              { label: "乗り", val: "ミアフレパトジェシー" }
+            ]
+          },
+          {
+            rec: false,
+            status: "weak",
+            statusLabel: "弱い",
+            heroes: ["ヘクトー", "レイナ", "グエン"],
+            ratio: "523付近",
+            riders: [
+              { label: "乗り", val: "ミアフレパトジェシー" }
+            ]
+          }
+        ]
+      }
+    ];
+
+    function heroChipHtml(name) {
+      const src = HERO_IMAGES[name];
+      if (src) {
+        return `<span class="hero-chip"><img class="hero-icon" src="${src}" alt="${name}" onerror="this.style.display='none'" /><span>${name}</span></span>`;
+      }
+      return `<span class="hero-chip"><span>${name}</span></span>`;
+    }
+
+    function renderHeroesChain(heroes) {
+      return `<div class="hero-chain">${heroes.map((slot) => {
+        if (Array.isArray(slot)) {
+          return `<span class="sep">(</span>${slot.map(heroChipHtml).join('<span class="sep"> or </span>')}<span class="sep">)</span>`;
+        }
+        return heroChipHtml(slot);
+      }).join('<span class="sep">・</span>')}</div>`;
+    }
+
+    function statusBadgeHtml(item) {
+      const map = {
+        good: "b-good",
+        warn: "b-warn",
+        weak: "b-weak",
+        vweak: "b-vweak",
+        best: "b-best"
+      };
+      const cls = map[item.status] || "b-good";
+      const recBadge = item.rec ? `<span class="badge b-rec">◎ オススメ</span>` : "";
+      return `${recBadge}<span class="badge ${cls}">${item.statusLabel}</span>`;
+    }
+
+    function renderRiders(riders) {
+      return `<div class="rider-lines">${riders.map((r) =>
+        `<div class="rider-line"><span class="rider-key">${r.label}：</span>${r.val}</div>`
+      ).join("")}</div>`;
+    }
+
+    function renderSections(containerId, onlyRecommended) {
+      const container = document.getElementById(containerId);
+      const html = DATA.map((sec) => {
+        const cards = onlyRecommended ? sec.items.filter((i) => i.rec) : sec.items;
+        if (cards.length === 0) return "";
+
+        const cardItems = cards.map((item) => `
+          <article class="comp-card ${item.rec ? "rec-card" : ""}">
+            <div class="card-top">
+              <div class="card-badges">${statusBadgeHtml(item)}</div>
+              <span class="ratio-pill">比率：${item.ratio}</span>
+            </div>
+            <div>
+              <div class="card-section-label">編成英雄</div>
+              ${renderHeroesChain(item.heroes)}
+            </div>
+            <div class="card-riders">
+              <div class="card-section-label">乗り英雄</div>
+              ${renderRiders(item.riders)}
+            </div>
+          </article>
+        `).join("");
+
+        return `
+          <section class="section-block">
+            <div class="section-title-row">
+              <h2>${sec.category}</h2>
+              <span class="section-rule">${sec.rule}</span>
+            </div>
+            ${sec.warning ? `<div class="warn-text">※ ${sec.warning}</div>` : ""}
+            <div class="card-grid">${cardItems}</div>
+          </section>
+        `;
+      }).join("");
+
+      container.innerHTML = html;
+    }
+
+    renderSections("rec-container", true);
+    renderSections("all-container", false);
+  </script>
+</body>
+</html>
