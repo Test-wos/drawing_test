@@ -657,7 +657,7 @@
       <main class="sheet rec-sheet" id="page-1">
         <div class="sheet-inner" id="page-1-inner">
           <header class="sheet-header">
-            <h1>1枚目：選抜編成</h1>
+            <h1>1枚目：おすすめ編成 (左:集結/右:駐屯)</h1>
             <span class="sheet-sub">vs第4世代ベスト対戦シミュレート基準 </span>
           </header>
 
@@ -665,7 +665,7 @@
             <div class="rules-bar">
               <span><strong>共通ルール：</strong>乗り英雄は各一例のみで同値省略</span>
               <span>第4世代ベスト英雄かつステータス一致相手にシミュレート</span>
-              <span>全体攻撃相手なら盾槍の弓、盾弓の槍は0%推奨</span>
+              <span><strong>全体攻撃相手なら盾槍の弓と盾弓の槍は0%推奨</strong></span>
             </div>
           </div>
 
@@ -679,7 +679,7 @@
       <section class="sheet all-sheet" id="page-2">
         <div class="sheet-inner" id="page-2-inner">
           <header class="sheet-header">
-            <h1>2枚目：だいたい編成一覧（左：集結 / 右：駐屯）</h1>
+            <h1>2枚目：だいたい全編成一覧（左：集結 / 右：駐屯）</h1>
             <span class="sheet-sub">vs第4世代ベスト対戦シミュレート基準</span>
           </header>
 
@@ -689,7 +689,7 @@
               <span><span class="badge b-warn">やや弱い</span> 勝率50%〜90%未満</span>
               <span><span class="badge b-weak">弱い</span> 勝率50%未満</span>
               <span><span class="badge b-vweak">超弱い</span> 特に不利</span>
-              <span><span class="badge b-rec">◎</span> 個人的オススメ</span>
+              <span><span class="badge b-rec">◎</span> 個人的おすすめ</span>
             </div>
             <div class="rules-bar">
               <span><strong>乗り英雄：</strong>各一例のみ</span>
@@ -728,7 +728,7 @@
       {
         side: "garrison",
         category: "盾槍駐屯",
-        rule: "ノラを使うこと",
+        rule: "ノラを使う",
         warning: "",
         items: [
           {
@@ -758,8 +758,8 @@
       {
         side: "garrison",
         category: "盾弓駐屯",
-        rule: "リオンを使うこと（乗りはミア＋耐久×3基準）",
-        warning: "リオンs3とターン数を考慮し、乗りはミアパトボーガンリンセツ等のミア＋耐久×3が基本",
+        rule: "リオンを使う",
+        warning: "リオンs3とターン数を考慮し、乗りはミア＋耐久×3が基本",
         items: [
           {
             rec: true,
@@ -775,8 +775,8 @@
           },
           {
             rec: false,
-            status: "good",
-            statusLabel: "有効",
+            status: "best",
+            statusLabel: "第4世代ベスト駐屯(普通の人)",
             heroes: ["アクモス", ["フレンダー", "ジャスミン"], "リオン"],
             ratio: "45:10:45付近",
             riders: [
@@ -789,7 +789,7 @@
           {
             rec: true,
             status: "best",
-            statusLabel: "第4世代ベスト駐屯",
+            statusLabel: "第4世代ベスト駐屯(強すぎる人)",
             heroes: ["ローガン", "フレンダー", "リオン"],
             ratio: "45:10:45付近",
             riders: [
@@ -840,13 +840,13 @@
       {
         side: "rally",
         category: "盾槍集結",
-        rule: "レイナ（またはノラ）を使うこと",
+        rule: "レイナ（またはノラ）を使う",
         warning: "",
         items: [
           {
             rec: true,
             status: "best",
-            statusLabel: "第4世代ベスト集結",
+            statusLabel: "第4世代ベスト集結(盾槍・3種)",
             heroes: ["ジェロニモ", "レイナ", ["グレッグ", "アロンゾ"]],
             ratio: "640-523",
             riders: [
@@ -890,7 +890,7 @@
       {
         side: "rally",
         category: "盾弓集結",
-        rule: "グエンを使うこと",
+        rule: "グエンを使う",
         warning: "",
         items: [
           {
@@ -918,7 +918,7 @@
       {
         side: "rally",
         category: "混成集結",
-        rule: "レイナ(orノラ)とグエンを使うこと",
+        rule: "レイナ(またはノラ)とグエンを使う",
         warning: "相手が全体攻撃を使うなら向かない",
         items: [
           {
