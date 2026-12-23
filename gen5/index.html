@@ -664,8 +664,8 @@
           <div class="top-meta-row">
             <div class="rules-bar">
               <span><strong>共通ルール：</strong>乗り英雄は相手無視</span>
-              <span>盾の枚数より槍弓の比率を重視</span>
-              <span>盾弓駐屯の乗りはミア＋耐久×3（リオンs3・ターン数考慮）</span>
+              <span>第4世代ベスト・ステータス一致相手にシミュレート</span>
+              <span></span>
             </div>
           </div>
 
@@ -692,9 +692,8 @@
               <span><span class="badge b-rec">◎</span> 個人的オススメ</span>
             </div>
             <div class="rules-bar">
-              <span><strong>乗り英雄：</strong>相手無視</span>
-              <span><strong>比率：</strong>盾枚数より槍弓比率</span>
-              <span><strong>混成：</strong>全体攻撃持ち相手には不向き</span>
+              <span><strong>乗り英雄：</strong>同数値も1例のみ</span>
+              <span><strong>比率：</strong>vs第4世代用。全体攻撃相手なら狙い以外0</span>
             </div>
           </div>
 
@@ -789,7 +788,7 @@
             status: "best",
             statusLabel: "第4世代ベスト駐屯",
             heroes: ["ローガン", "フレンダー", "リオン"],
-            ratio: "第4世代ベスト基準",
+            ratio: "45:10:45付近",
             riders: [
               { label: "乗り", val: "ミアノラノラフレ" }
             ]
@@ -837,7 +836,7 @@
       {
         side: "rally",
         category: "盾槍集結",
-        rule: "レイナ（または妥協でノラ）を使うこと",
+        rule: "レイナ（またはノラ）を使うこと",
         warning: "",
         items: [
           {
@@ -845,10 +844,10 @@
             status: "best",
             statusLabel: "第4世代ベスト集結",
             heroes: ["ジェロニモ", "レイナ", ["グレッグ", "アロンゾ"]],
-            ratio: "均等付近（640ならパト）",
+            ratio: "640-523",
             riders: [
-              { label: "グレッグ", val: "ミアフレフレノラ" },
-              { label: "アロンゾ", val: "ミアパトフレノラ" },
+              { label: "523グレッグ", val: "ミアフレフレノラ" },
+              { label: "523アロンゾ", val: "ミアパトフレノラ" },
               { label: "640の場合", val: "ミアフレフレパト" }
             ]
           },
@@ -915,7 +914,7 @@
       {
         side: "rally",
         category: "混成集結",
-        rule: "ジェロニモ＋グエン軸が主力",
+        rule: "レイナ(orノラ)とグエンを使うこと",
         warning: "相手が全体攻撃を使うなら向かない",
         items: [
           {
