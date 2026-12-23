@@ -41,7 +41,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.28;
+      line-height: 1.24;
       font-size: 10px;
       min-height: 100vh;
     }
@@ -105,7 +105,7 @@
       background: var(--surface);
       border: 1px solid #94a3b8;
       box-shadow: 0 10px 25px rgba(15, 23, 42, 0.16);
-      padding: 12px 14px;
+      padding: 10px 13px;
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -113,8 +113,8 @@
 
     .sheet-header {
       border-bottom: 2px solid var(--accent);
-      padding-bottom: 4px;
-      margin-bottom: 5px;
+      padding-bottom: 3px;
+      margin-bottom: 4px;
       display: flex;
       justify-content: space-between;
       align-items: baseline;
@@ -123,12 +123,12 @@
     }
 
     .sheet-header h1 {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 800;
     }
 
     .sheet-sub {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--muted);
     }
 
@@ -137,27 +137,27 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 6px 12px;
-      margin-bottom: 6px;
+      gap: 4px 10px;
+      margin-bottom: 5px;
       flex-shrink: 0;
     }
 
     .legend-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 4px 10px;
+      gap: 4px 9px;
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 5px;
-      padding: 3px 8px;
-      font-size: 0.68rem;
+      padding: 2px 7px;
+      font-size: 0.66rem;
     }
 
     .rules-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 4px 12px;
-      font-size: 0.72rem;
+      gap: 4px 10px;
+      font-size: 0.7rem;
       color: var(--text);
     }
 
@@ -166,7 +166,7 @@
       flex: 1;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+      gap: 9px;
       min-height: 0;
     }
 
@@ -174,11 +174,11 @@
       border: 1px solid var(--border);
       border-radius: 7px;
       background: #f8fafc;
-      padding: 6px 8px;
+      padding: 5px 7px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 5px;
+      gap: 4px;
       min-height: 0;
     }
 
@@ -186,9 +186,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 3px 8px;
+      padding: 2px 8px;
       border-radius: 5px;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 800;
       flex-shrink: 0;
     }
@@ -210,14 +210,14 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 5px;
+      gap: 4px;
       min-height: 0;
     }
 
     .section-block {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 2.5px;
       min-height: 0;
     }
 
@@ -228,18 +228,18 @@
       gap: 6px;
       background: var(--surface-2);
       border-left: 3px solid var(--accent);
-      padding: 2px 7px;
+      padding: 2px 6px;
       border-radius: 3px;
       flex-shrink: 0;
     }
 
     .section-title-row h2 {
-      font-size: 0.76rem;
+      font-size: 0.73rem;
       font-weight: 700;
     }
 
     .section-rule {
-      font-size: 0.66rem;
+      font-size: 0.64rem;
       font-weight: 700;
       color: var(--accent);
       white-space: nowrap;
@@ -248,7 +248,7 @@
     }
 
     .warn-text {
-      font-size: 0.64rem;
+      font-size: 0.62rem;
       color: var(--warn);
       font-weight: 600;
       padding-left: 3px;
@@ -259,7 +259,7 @@
     .card-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 5px;
+      gap: 4px;
     }
 
     .card-grid.single-col {
@@ -274,11 +274,11 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 5px 6px;
+      padding: 4px 6px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 4px;
+      gap: 3.5px;
       min-width: 0;
     }
 
@@ -306,7 +306,7 @@
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
-      font-size: 0.62rem;
+      font-size: 0.6rem;
       font-weight: 700;
       padding: 1px 5px;
       border-radius: 4px;
@@ -314,10 +314,10 @@
     }
 
     .card-section-label {
-      font-size: 0.58rem;
+      font-size: 0.56rem;
       font-weight: 700;
       color: var(--muted);
-      margin-bottom: 2px;
+      margin-bottom: 1.5px;
     }
 
     /* 編成英雄：領域を1/3ずつ均等分割し、()内orは縦に並べる */
@@ -340,7 +340,7 @@
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 1.5px;
+      gap: 2px;
       border-left: 2px solid #94a3b8;
       padding-left: 3px;
     }
@@ -364,13 +364,13 @@
     .hero-chip {
       display: inline-flex;
       align-items: center;
-      gap: 2.5px;
+      gap: 3px;
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 4px;
-      padding: 1px 4px 1px 2px;
+      padding: 1.5px 4px 1.5px 2px;
       font-weight: 600;
-      font-size: 0.65rem;
+      font-size: 0.64rem;
       max-width: 100%;
       min-width: 0;
     }
@@ -381,11 +381,12 @@
       white-space: nowrap;
     }
 
+    /* 画像サイズを拡大 */
     .hero-icon {
-      width: 14px;
-      height: 14px;
+      width: 22px;
+      height: 22px;
       object-fit: cover;
-      border-radius: 2px;
+      border-radius: 3px;
       border: 1px solid #cbd5e1;
       background: #e2e8f0;
       flex-shrink: 0;
@@ -393,7 +394,7 @@
 
     .badge {
       display: inline-block;
-      font-size: 0.6rem;
+      font-size: 0.58rem;
       font-weight: 700;
       padding: 1px 5px;
       border-radius: 999px;
@@ -438,18 +439,18 @@
 
     .card-riders {
       border-top: 1px dashed var(--border);
-      padding-top: 3px;
+      padding-top: 2.5px;
     }
 
     .rider-lines {
       display: flex;
       flex-direction: column;
-      gap: 1.5px;
+      gap: 1px;
     }
 
     .rider-line {
-      font-size: 0.62rem;
-      line-height: 1.2;
+      font-size: 0.6rem;
+      line-height: 1.16;
       background: rgba(248, 250, 252, 0.9);
       border-radius: 3px;
       padding: 1px 4px;
@@ -502,7 +503,12 @@
         transform: none !important;
         border: none;
         box-shadow: none;
-        padding: 7mm 8mm;
+        padding: 6mm 8mm;
+      }
+
+      .hero-icon {
+        width: 20px;
+        height: 20px;
       }
     }
   </style>
@@ -510,7 +516,7 @@
 <body>
   <div class="toolbar">
     <div class="toolbar-note">
-      A4横長 左右半分分割（左：集結 / 右：駐屯）・1枚目◎選抜 / 2枚目全編成
+      A4横長 左右半分分割（左：集結 / 右：駐屯）・1枚目◎選抜（混成除外）/ 2枚目全編成
     </div>
     <button class="print-btn" onclick="window.print()">横長PDFとして印刷 / 保存</button>
   </div>
@@ -663,7 +669,7 @@
         warning: "相手が全体攻撃を使うなら向かない",
         items: [
           {
-            rec: true,
+            rec: false,
             status: "good",
             statusLabel: "有効",
             heroes: ["ヘクトー", "ノラ", "リオン"],
@@ -683,7 +689,7 @@
             ]
           },
           {
-            rec: true,
+            rec: false,
             status: "good",
             statusLabel: "有効",
             heroes: ["アクモス", "ノラ", "リオン"],
@@ -789,7 +795,7 @@
             ]
           },
           {
-            rec: true,
+            rec: false,
             status: "good",
             statusLabel: "有効",
             heroes: ["ジェロニモ", "レイナ", "グエン"],
